@@ -24,4 +24,42 @@ Don't hardcode strings you can't rename safely.
   - Before writing a string literal for a domain value, check if an enum or constant already exists
   - If mapping between two systems' string values, use a helper or converter — not inline literals
   - Put the mapping in one place at the boundary, not scattered across call sites
-  - A magic string that appears in more than one file is a candidate for an enum
+  - In code you're writing, a magic string needed in more than one file is a candidate for an enum
+
+### Justify Complexity
+
+Default to no extra code; make every addition earn its place.
+
+  - For each addition beyond a library's default behavior, state the failure it prevents, how likely it is, and what it costs when it happens
+  - Compare with what established clients do and what the library itself recommends; prefer the library's documented route over a home-made one
+  - Argue from the reason, not from "it was decided" — and redo the analysis for each new case instead of carrying a rule over by analogy
+  - Judge a design against an explicit bar, not against the existing code — "better than what's there" is a low bar
+
+### Relying on Libraries
+
+Public is not the same as promised.
+
+  - For each library behavior a design relies on, classify it: documented, public but undocumented, or internal
+  - Check the library's versioning policy — some ship breaking changes in minor releases
+  - Boundary tests assert only the behaviors relied on, not the library's internals
+
+### Persisted State
+
+Store facts that stay true; derive verdicts.
+
+  - Before adding a persisted field, ask: is this still true next week without anyone touching it?
+  - A moment-in-time result (a lookup failed, not yet confirmed) belongs on the event or log, not as a field — derive current truth when it's needed
+
+### Data-Shape Risks
+
+Absence in a test environment is not proof.
+
+  - Finding no such data in a test environment doesn't show a case can't happen — ask which ordinary user actions lead there
+  - Weigh likelihood and impact against fix cost; prefer the cheapest option that makes the failure visible instead of silent
+
+### Dead Code
+
+Remove what your change orphans; leave the rest.
+
+  - When a change makes methods, interfaces, types or their tests unused, remove them as part of the change
+  - Unrelated dead code found along the way is out of scope — mention it

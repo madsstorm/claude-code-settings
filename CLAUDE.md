@@ -7,3 +7,5 @@
 @./behaviour/engineering.md
 
 @./behaviour/code-style.md
+
+@./behaviour/communication.md
