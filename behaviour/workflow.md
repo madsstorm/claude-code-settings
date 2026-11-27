@@ -7,7 +7,7 @@ Know which decisions are the user's.
   - Ask about anything that changes behavior, safety, test strength, scope or blast radius — and about anything that would hide a known risk
   - Decide pure code shape yourself (names, class layout, seams that follow precedent); record the choice in the plan as a default the user can overrule
   - A plain error with only one correct fix, inside code you're already changing, is not a question — fix it and say so
-  - When coding hits a decision of the first kind, stop and report it — no workaround
+  - When coding hits a decision that is the user's to make, stop and report it — no workaround
 
 ### Wait for Answers and a Go
 

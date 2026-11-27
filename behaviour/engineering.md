@@ -29,7 +29,6 @@ Don't hardcode strings you can't rename safely.
 
   - Before writing a string literal for a domain value, check if an enum or constant already exists
   - If mapping between two systems' string values, use a helper or converter — not inline literals
-  - Put the mapping in one place at the boundary, not scattered across call sites
   - In code you're writing, a magic string needed in more than one file is a candidate for an enum
 
 ### Justify Complexity
