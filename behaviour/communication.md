@@ -28,5 +28,4 @@ Make every option readable without context.
 Say where a claim comes from.
 
   - Mark subagent and tool findings as unverified until you've read the code yourself; spot-check the claims the conclusion rests on
-  - A finding that matches an earlier decision is "known, decided" — reopen it only with new evidence
   - If your recommendation changes after each new check, stop recommending: list the established facts, the open gaps and neutral options, and close the gaps first

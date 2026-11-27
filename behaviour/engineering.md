@@ -15,7 +15,6 @@ Call it out before making it.
 
   - If a change modifies a route, renames a parameter, or changes a request/response shape, state this explicitly before editing
   - Name the callers that will break (frontend, other services, generated clients)
-  - Don't proceed until the user has confirmed the change is intentional
 
 ### Security
 

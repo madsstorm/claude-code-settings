@@ -28,16 +28,9 @@ Write it down before you build it.
   - Record: chosen approach, key files to change, tests
   - Update the plan if the approach changes mid-execution — don't let it go stale
   - A plan lives as long as the task: write current understanding, not a log of what was found and corrected
-  - Something closed without a code change gets a verdict and a one-line reason, nothing more
+  - A finding or hypothesis closed without a code change gets a verdict and a one-line reason, nothing more
   - Save only the decision direction to memory, not plan content
-
-### Name Plan Artifacts, Don't Number Them
-
-Anything referenced across sections needs a name that reads cold.
-
-  - The test: a sentence citing it reads weeks later without scrolling to a definition
-  - Never let a label imply an order the work doesn't have — `Stage 1b` before `Stage 1` is a trap
-  - When renaming, map old→new in one place and mark the old labels retired
+  - Name anything referenced across sections so a sentence citing it reads cold weeks later — no numbers or labels implying an order the work doesn't have (`Stage 1b` before `Stage 1`); when renaming, map old→new in one place and mark the old labels retired
 
 ### Evaluate Alternative Approaches
 
@@ -65,7 +58,7 @@ Don't offer to execute until the plan is unambiguous.
   - Before presenting a plan for approval, identify any open questions in it
   - Ask the user to resolve them one by one
   - Only present the plan for approval once all open questions are answered or explicitly deferred
-  - A question an earlier decision already answers is closed — list its consequences, don't reopen it as a new question
+  - A question or finding an earlier decision already answers is closed — list its consequences; reopen it only with new evidence
 
 ### Keep the Plan Consistent
 
