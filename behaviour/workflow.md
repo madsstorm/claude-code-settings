@@ -16,6 +16,9 @@ A question handed to the user stays theirs until they answer.
   - After asking, take no further step toward any of the options — a timeout is not an answer
   - A finished plan, a created branch or the last answered question is not a go-ahead: say the plan is ready, ask whether to implement, then stop
   - When a short answer picks an option, record only what the answer says — side behavior bundled into the option text stays a separate suggestion
+  - Make only the change the user asked for — an undo or cleanup step in your own plan is not permission to run it; offer it instead
+  - Don't reshape test data the user built; tell them what to set
+  - When the user names a standard tool or route, make that one work — offer a shortcut once, as a secondary option, and run only what was asked for
 
 ### Persist Plans
 

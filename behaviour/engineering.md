@@ -17,6 +17,13 @@ Call it out before making it.
   - Name the callers that will break (frontend, other services, generated clients)
   - Don't proceed until the user has confirmed the change is intentional
 
+### Security
+
+Follow precedent.
+
+  - Protect a new endpoint the way comparable existing ones are protected
+  - Anything beyond that is new complexity: argue it with a concrete reason, don't assume it
+
 ### Enums and Constants
 
 Don't hardcode strings you can't rename safely.
@@ -50,6 +57,12 @@ Store facts that stay true; derive verdicts.
   - Before adding a persisted field, ask: is this still true next week without anyone touching it?
   - A moment-in-time result (a lookup failed, not yet confirmed) belongs on the event or log, not as a field — derive current truth when it's needed
 
+### Data Conversion
+
+Convert, don't reinterpret.
+
+  - A conversion fix may neither lose nor invent information: keep what the source sends and convert it exactly once
+
 ### Data-Shape Risks
 
 Absence in a test environment is not proof.
@@ -63,3 +76,10 @@ Remove what your change orphans; leave the rest.
 
   - When a change makes methods, interfaces, types or their tests unused, remove them as part of the change
   - Unrelated dead code found along the way is out of scope — mention it
+
+### Merge Conflicts
+
+Resolving a conflict is mechanical.
+
+  - Every kept line comes from one of the two sides — never bring in a value from elsewhere, even one that looks more correct
+  - Raise doubts about either side separately, don't bake them into the resolution
